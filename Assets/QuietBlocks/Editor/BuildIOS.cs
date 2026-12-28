@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace QuietBlocks.EditorTools
 {
-    // Экспорт проекта Xcode. Подпись и отправка в TestFlight делаются уже Xcode на macOS
+    // Экспорт проекта Xcode; подпись и TestFlight делает задание macOS в .github/workflows/ios.yml
     public static class BuildIOS
     {
         const string ScenePath = "Assets/Scenes/QuietBlocks.unity";

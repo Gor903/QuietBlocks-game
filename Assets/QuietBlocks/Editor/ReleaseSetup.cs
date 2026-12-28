@@ -12,6 +12,9 @@ namespace QuietBlocks.EditorTools
         const string IconDir = "Assets/QuietBlocks/Art/Icons";
         const string ApplicationId = "com.gorbeglaryan.quietblocks";
 
+        // Команда Apple нужна проекту Xcode заранее, иначе подпись в CI не найдёт сертификат
+        const string AppleTeamId = "B8N8YV9KS2";
+
         // Ярлык под иконкой один на все языки, латиница читается в любой локали
         const string ProductName = "Quiet Blocks";
         const string MainManifest = "Assets/Plugins/Android/AndroidManifest.xml";
@@ -61,7 +64,7 @@ namespace QuietBlocks.EditorTools
                       $"версия {PlayerSettings.bundleVersion} ({PlayerSettings.Android.bundleVersionCode})");
         }
 
-        // Настройки сборки под iOS. Команда Apple и подпись задаются в Xcode, здесь их нет
+        // Подпись ручная: профиль App Store ставит CI только на цель Unity-iPhone
         public static void ApplyIos()
         {
             var ios = NamedBuildTarget.iOS;
@@ -70,6 +73,8 @@ namespace QuietBlocks.EditorTools
             PlayerSettings.productName = ProductName;
             // iPad требует своих скриншотов и отдельной проверки, игра под него не рисовалась
             PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+            PlayerSettings.iOS.appleDeveloperTeamID = AppleTeamId;
+            PlayerSettings.iOS.appleEnableAutomaticSigning = false;
             PlayerSettings.SetManagedStrippingLevel(ios, ManagedStrippingLevel.Low);
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.SplashScreen.show = false;
@@ -96,6 +101,11 @@ namespace QuietBlocks.EditorTools
             {
                 problems.Add($"целевое устройство {PlayerSettings.iOS.targetDevice}, нужен только iPhone");
             }
+            if (PlayerSettings.iOS.appleDeveloperTeamID != AppleTeamId)
+            {
+                problems.Add($"команда Apple {PlayerSettings.iOS.appleDeveloperTeamID}, нужна {AppleTeamId}");
+            }
+            if (PlayerSettings.iOS.appleEnableAutomaticSigning) problems.Add("включена автоматическая подпись");
             if (PlayerSettings.defaultInterfaceOrientation != UIOrientation.Portrait)
             {
                 problems.Add("ориентация не портретная");

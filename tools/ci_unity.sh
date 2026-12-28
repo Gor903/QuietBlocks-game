@@ -149,6 +149,11 @@ ios() {
     grep -v "^Importing " "$LOG_DIR/build-ios.log" | tail -60
     return 1
   fi
+  python3 -I - "$project/Info.plist" <<'PY' || { fail "Info.plist lacks ITSAppUsesNonExemptEncryption = false"; return 1; }
+import plistlib, sys
+with open(sys.argv[1], "rb") as f:
+    sys.exit(0 if plistlib.load(f).get("ITSAppUsesNonExemptEncryption") is False else 1)
+PY
   say "exported the Xcode project"
 }
 

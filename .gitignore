@@ -31,6 +31,11 @@
 # Signing keys never enter the repo
 *.keystore
 *.jks
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+*.csr
 
 # Store pages, listing texts and art: documents, not app code (_shared/README.md)
 /Publishing/

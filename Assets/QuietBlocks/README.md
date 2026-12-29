@@ -187,9 +187,10 @@ Android и iOS (`_shared/CROSS-PLATFORM.md`, раздел 5). Из партии 
 
 Настройки релиза, иконки, подпись и сборка `.aab` вынесены в
 `Editor/ReleaseSetup.cs` и `Editor/BuildAndroid.cs`, пункты меню —
-`Tools ▸ Quiet Blocks`. Сборки и скриншоты витрины пишутся вне репозитория, в
-`~/Desktop/games/game-artifacts/QuietBlocks/` (`builds/`, `screenshots/`),
-см. `Editor/ArtifactPaths.cs`. Что и зачем выставлено, что нужно сделать руками в
+`Tools ▸ Quiet Blocks`. Сборки пишутся вне репозитория, в
+`~/Desktop/games/game-artifacts/QuietBlocks/builds/`, см. `Editor/ArtifactPaths.cs`.
+Скриншоты витрин снимает на GitHub `store-shots.yml` по списку кадров из
+`Tests/PlayMode/StoreShots.cs`, готовые лежат рядом со сборками, в `screenshots/`. Что и зачем выставлено, что нужно сделать руками в
 Play Console — в `Publishing/README.md`.
 
 ## iOS

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches-ignore: [main]
-    paths: ['Assets/QuietBlocks/Tests/PlayMode/StoreShots.cs', '.github/workflows/store-shots.yml']
+    paths: ['Assets/QuietBlocks/Game/**', 'Assets/QuietBlocks/Tests/PlayMode/StoreShots.cs', '.github/workflows/store-shots.yml']
 
 permissions:
   contents: read

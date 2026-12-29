@@ -59,6 +59,8 @@ namespace QuietBlocks.Game
         public float ViewW;
         public float ViewH;
 
+        // Весь экран в координатах кадра, вместе с вырезом и полями вокруг кадра
+        public Box Screen;
         public Box Hud;
         public Box Sound;
         public Box Restart;
@@ -85,6 +87,13 @@ namespace QuietBlocks.Game
             float scale = Mathf.Max(0.01f, Mathf.Min(availW / ViewWidth, availH / viewH));
 
             return new FrameFit { ViewH = viewH, Scale = scale };
+        }
+
+        public static Box ScreenBox(Rect safe, float width, float height, FrameFit fit)
+        {
+            float left = safe.center.x / fit.Scale - ViewWidth * 0.5f;
+            float top = (height - safe.center.y) / fit.Scale - fit.ViewH * 0.5f;
+            return new Box(-left, -top, width / fit.Scale, height / fit.Scale);
         }
 
         // Свободное место по вертикали распределяется между четырьмя отступами

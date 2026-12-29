@@ -286,6 +286,7 @@ namespace QuietBlocks.Game
             frame.anchoredPosition = (safe.center - screenCenter) / fit.Scale;
 
             layout = Layout.Compute(Layout.ViewWidth, fit.ViewH);
+            layout.Screen = Layout.ScreenBox(safe, width, height, fit);
             boardView.ApplyLayout(layout);
             trayView.ApplyLayout(layout);
             hudView.ApplyLayout(layout);

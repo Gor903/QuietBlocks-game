@@ -91,13 +91,15 @@ namespace QuietBlocks.Tests
                 Assert.GreaterOrEqual(tap, 44f, "зона касания стрелки меньше 44 pt");
             }
 
-            foreach (var button in new[] { l.StartBtn, l.OverBtn, l.AskYes, l.AskNo })
+            foreach (var button in new[] { l.StartBtn, l.PrivacyLink, l.OverBtn, l.AskYes, l.AskNo })
             {
                 Assert.GreaterOrEqual(button.X, 0f);
                 Assert.LessOrEqual(button.X + button.W, l.ViewW + 0.5f);
                 Assert.GreaterOrEqual(button.Y, 0f);
                 Assert.LessOrEqual(button.Y + button.H, l.ViewH + 0.5f);
             }
+
+            Assert.Greater(l.PrivacyLink.Y, l.StartBtn.Y + l.StartBtn.H + 18f, "ссылка налезает на кнопку");
 
             foreach (var panel in new[] { l.OverPanel, l.AskPanel })
             {

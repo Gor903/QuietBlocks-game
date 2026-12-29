@@ -62,6 +62,16 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
 
+      # The system killed Unity during startup of the iOS export (run 9), so give it room beyond the runner's RAM
+      - name: Add swap for the editor
+        run: |
+          sudo fallocate -l 8G /swap-unity
+          sudo chmod 600 /swap-unity
+          sudo mkswap /swap-unity
+          sudo swapon /swap-unity
+          free -h
+          df -h /
+
       - uses: actions/cache@v6
         with:
           path: Library
@@ -80,6 +90,12 @@ jobs:
             -e CI -e UNITY_LICENSE -e UNITY_SERIAL -e UNITY_EMAIL -e UNITY_PASSWORD \
             -e QUIETBLOCKS_IOS_BUILD \
             "$UNITY_IMAGE" tools/ci_unity.sh ios
+
+      - name: Show why the system killed a process
+        if: failure()
+        run: |
+          free -h
+          sudo dmesg | grep -iE 'out of memory|oom-kill|killed process' | tail -20 || true
 
       # tar keeps the executable bits that upload-artifact drops
       - name: Pack the Xcode project

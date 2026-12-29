@@ -104,6 +104,8 @@ namespace QuietBlocks.Game
 
         internal bool TestResumed => resumed;
 
+        internal void TestResize(Rect safe, int width, int height) => Fit(safe, width, height);
+
         // Выход в тестах перехватывается, иначе Application.Quit в плеере закроет прогон
         internal static System.Action TestQuitHook;
 #endif
@@ -265,26 +267,31 @@ namespace QuietBlocks.Game
         // Кадр вписывается в безопасную зону, пропорции зажаты в рабочий диапазон
         void Resize()
         {
-            var safe = Screen.safeArea;
+            Fit(Screen.safeArea, Screen.width, Screen.height);
+
+            lastScreenW = Screen.width;
+            lastScreenH = Screen.height;
+            lastSafeArea = Screen.safeArea;
+        }
+
+        void Fit(Rect safe, int width, int height)
+        {
             var fit = Layout.FitFrame(safe.width, safe.height);
 
             scaler.scaleFactor = fit.Scale;
             canvas.scaleFactor = fit.Scale;
 
             frame.sizeDelta = new Vector2(Layout.ViewWidth, fit.ViewH);
-            var screenCenter = new Vector2(Screen.width, Screen.height) * 0.5f;
+            var screenCenter = new Vector2(width, height) * 0.5f;
             frame.anchoredPosition = (safe.center - screenCenter) / fit.Scale;
 
             layout = Layout.Compute(Layout.ViewWidth, fit.ViewH);
+            layout.Screen = Layout.ScreenBox(safe, width, height, fit);
             boardView.ApplyLayout(layout);
             trayView.ApplyLayout(layout);
             hudView.ApplyLayout(layout);
             overlayView.ApplyLayout(layout);
             backView.ApplyLayout(layout);
-
-            lastScreenW = Screen.width;
-            lastScreenH = Screen.height;
-            lastSafeArea = safe;
         }
 
         void Update()

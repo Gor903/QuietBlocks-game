@@ -74,5 +74,32 @@ namespace QuietBlocks.Tests
             var border = Shapes.Rounded.border;
             Assert.Greater(border.x, 0f, "у скруглённого спрайта нет рамки для 9-slice");
         }
+
+        // Вырез сужает кадр, а затемнение должно доходить до краёв экрана, иначе видны светлые полосы
+        [UnityTest]
+        public IEnumerator VeilReachesScreenEdgesAroundCutout([Values("Start", "Over", "Ask")] string overlay)
+        {
+            root = new GameObject("QuietBlocks", typeof(GameRoot));
+            yield return null;
+
+            float w = Screen.width, h = Screen.height;
+            var safe = new Rect(w * 0.05f, h * 0.04f, w * 0.88f, h * 0.89f);
+            root.GetComponent<GameRoot>().TestResize(safe, Screen.width, Screen.height);
+
+            var canvas = root.GetComponentInChildren<Canvas>();
+            var veil = canvas.transform.Find($"Frame/Overlay/{overlay}/Veil") as RectTransform;
+            Assert.IsNotNull(veil, "затемнение не построено");
+
+            var screen = new Vector3[4];
+            var dark = new Vector3[4];
+            ((RectTransform)canvas.transform).GetWorldCorners(screen);
+            veil.GetWorldCorners(dark);
+
+            const float tolerance = 0.5f;
+            Assert.LessOrEqual(dark[0].x, screen[0].x + tolerance, "светлая полоса слева");
+            Assert.LessOrEqual(dark[0].y, screen[0].y + tolerance, "светлая полоса снизу");
+            Assert.GreaterOrEqual(dark[2].x, screen[2].x - tolerance, "светлая полоса справа");
+            Assert.GreaterOrEqual(dark[2].y, screen[2].y - tolerance, "светлая полоса сверху");
+        }
     }
 }

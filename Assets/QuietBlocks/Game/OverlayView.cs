@@ -81,9 +81,9 @@ namespace QuietBlocks.Game
             layout = l;
             float cx = l.ViewW * 0.5f;
 
-            Veil(startVeil, l);
-            Veil(overVeil, l);
-            Veil(askVeil, l);
+            UiFactory.SetBox(startVeil.rectTransform, l.Screen);
+            UiFactory.SetBox(overVeil.rectTransform, l.Screen);
+            UiFactory.SetBox(askVeil.rectTransform, l.Screen);
 
             float top = l.ViewH * 0.32f;
             UiFactory.PlaceText(startTitle, cx, top, l.ViewW);
@@ -135,11 +135,6 @@ namespace QuietBlocks.Game
             bool ask = screen == ScreenId.Ask;
             UiFactory.SetActive(askRoot, ask);
             if (ask) askSubtitle.text = Strings.ScoreWillBeLost(score);
-        }
-
-        static void Veil(Image veil, in Layout l)
-        {
-            UiFactory.SetBox(veil.rectTransform, 0f, 0f, l.ViewW, l.ViewH);
         }
     }
 }

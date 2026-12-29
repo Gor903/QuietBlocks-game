@@ -108,6 +108,9 @@ namespace QuietBlocks.Game
 
         // Выход в тестах перехватывается, иначе Application.Quit в плеере закроет прогон
         internal static System.Action TestQuitHook;
+
+        // Тесты подменяют, чтобы не открывать браузер
+        internal static System.Action<string> OpenUrl = Application.OpenURL;
 #endif
 
         void Awake()
@@ -347,6 +350,7 @@ namespace QuietBlocks.Game
             if (screen == ScreenId.Start)
             {
                 if (Layout.Hit(layout.StartBtn, x, y)) StartGame();
+                else if (Layout.Hit(layout.PrivacyLink, x, y, 0f)) OpenUrl(Strings.PrivacyUrl);
                 return;
             }
 

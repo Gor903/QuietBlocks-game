@@ -22,6 +22,7 @@ namespace QuietBlocks.Game
         readonly Text startHintBottom;
         readonly Text startBest;
         readonly ButtonView startButton;
+        readonly Text startPrivacy;
 
         readonly RectTransform overRoot;
         readonly Image overVeil;
@@ -54,6 +55,8 @@ namespace QuietBlocks.Game
             startHintBottom.text = Strings.HintBottom;
             startBest = UiFactory.NewText("Best", startRoot, 34, true, Palette.Warn, TextAnchor.MiddleCenter);
             startButton = new ButtonView(startRoot, Strings.Play, false);
+            startPrivacy = UiFactory.NewText("Privacy", startRoot, 28, false, Palette.Muted, TextAnchor.MiddleCenter);
+            startPrivacy.text = Strings.PrivacyLink;
 
             overRoot = UiFactory.NewLayer("Over", parent);
             overVeil = UiFactory.NewImage("Veil", overRoot, Palette.Veil);
@@ -91,6 +94,7 @@ namespace QuietBlocks.Game
             UiFactory.PlaceText(startHintBottom, cx, top + 104f, l.ViewW);
             UiFactory.PlaceText(startBest, cx, top + 182f, l.ViewW);
             startButton.ApplyLayout(l.StartBtn);
+            UiFactory.PlaceText(startPrivacy, l.PrivacyLink.CenterX, l.PrivacyLink.CenterY, l.PrivacyLink.W);
 
             var op = l.OverPanel;
             UiFactory.SetBox(overPanel.rectTransform, op);

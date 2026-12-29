@@ -19,6 +19,11 @@ namespace QuietBlocks.Game
         public static string Title => ru ? "Тихие блоки" : "Quiet Blocks";
         public static string HintTop => ru ? "тащите фигуры на поле" : "drag pieces onto the board";
         public static string HintBottom => ru ? "и собирайте строки и столбцы" : "and clear rows and columns";
+        public static string PrivacyLink => ru ? "Политика конфиденциальности" : "Privacy policy";
+
+        // Страница лежит в открытом репозитории Gor903/QuietBlocks (docs/REPOSITORIES.md)
+        public static string PrivacyUrl => "https://gor903.github.io/QuietBlocks/privacy/" + (ru ? "ru.html" : "");
+
         public static string Play => ru ? "Играть" : "Play";
         public static string Resume => ru ? "Продолжить" : "Continue";
 

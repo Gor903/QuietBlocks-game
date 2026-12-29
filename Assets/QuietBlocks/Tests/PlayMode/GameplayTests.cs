@@ -390,6 +390,24 @@ namespace QuietBlocks.Tests
         }
 
         [UnityTest]
+        public IEnumerator PrivacyLinkOpensThePolicyAndKeepsTheStartScreen()
+        {
+            yield return StartGame(ScreenId.Start);
+
+            string opened = null;
+            var previous = GameRoot.OpenUrl;
+            GameRoot.OpenUrl = url => opened = url;
+            try
+            {
+                yield return Tap(Center(game.TestLayout.PrivacyLink));
+            }
+            finally { GameRoot.OpenUrl = previous; }
+
+            Assert.AreEqual(Strings.PrivacyUrl, opened, "ссылка на политику не открылась");
+            Assert.AreEqual(ScreenId.Start, game.TestScreen, "ссылка начала партию");
+        }
+
+        [UnityTest]
         public IEnumerator StartScreenButtonBeginsTheGame()
         {
             yield return StartGame(ScreenId.Start);

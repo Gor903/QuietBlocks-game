@@ -183,6 +183,12 @@ Android и iOS (`_shared/CROSS-PLATFORM.md`, раздел 5). Из партии 
 
 Экран гаснет по системному таймауту, игра его не держит.
 
+## Политика конфиденциальности
+
+Ссылка на заставке открывает https://gor903.github.io/QuietBlocks/privacy/ (на русском —
+`ru.html`). Страница редактируется в `docs/publishing/privacy/`, в открытый
+репозиторий её копирует workflow `publish`, см. `docs/REPOSITORIES.md`.
+
 ## Android
 
 Настройки релиза, иконки, подпись и сборка `.aab` вынесены в

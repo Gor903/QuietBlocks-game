@@ -70,6 +70,7 @@ namespace QuietBlocks.Game
         public Box[] Slots;
         public Box OverPanel;
         public Box StartBtn;
+        public Box PrivacyLink;
         public Box OverBtn;
         public Box AskPanel;
         public Box AskYes;
@@ -139,6 +140,7 @@ namespace QuietBlocks.Game
                 Slots = slots,
                 OverPanel = new Box(x, overY, BoardPx, overH),
                 StartBtn = new Box(btnX, Mathf.Round(viewH * 0.56f), btnW, BtnH),
+                PrivacyLink = new Box(x + (BoardPx - 440f) * 0.5f, viewH - 96f, 440f, 64f),
                 OverBtn = new Box(btnX, overY + overH - 152f, btnW, BtnH),
                 AskPanel = new Box(x, askY, BoardPx, askH),
                 AskYes = new Box(btnX, askY + 180f, btnW, BtnH),

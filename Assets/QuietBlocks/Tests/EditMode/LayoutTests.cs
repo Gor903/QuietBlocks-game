@@ -21,6 +21,12 @@ namespace QuietBlocks.Tests
             new Vector2Int(768, 1024),
             new Vector2Int(1024, 768),
             new Vector2Int(1920, 600),
+            // Планшеты, iPad 13" и раскладушки в сложенном и раскрытом виде
+            new Vector2Int(2064, 2752),
+            new Vector2Int(1600, 2560),
+            new Vector2Int(904, 2316),
+            new Vector2Int(1812, 2176),
+            new Vector2Int(2176, 1812),
         };
 
         [Test]

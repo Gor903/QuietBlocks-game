@@ -33,8 +33,10 @@ namespace QuietBlocks.Tests
         static readonly Store[] Stores =
         {
             new Store { Name = "google-play", Width = 1080, Height = 1920 },
-            // Вырез и полоса жестов iPhone 6.9", без них стрелка на кадре выше, чем на телефоне
-            new Store { Name = "app-store", Width = 1320, Height = 2868, InsetTop = 186, InsetBottom = 102 },
+            // Вырез и полоса жестов iPhone 6.3", без них стрелка на кадре выше, чем на телефоне
+            new Store { Name = "app-store", Width = 1206, Height = 2622, InsetTop = 186, InsetBottom = 102 },
+            // iPad 13": строка состояния скрыта, снизу только полоса жестов
+            new Store { Name = "app-store-ipad", Width = 2064, Height = 2752, InsetTop = 48, InsetBottom = 40 },
         };
 
         // Поле читается сверху вниз: точка это пусто, цифра это индекс цвета из PieceColor

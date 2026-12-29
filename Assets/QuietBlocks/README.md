@@ -197,7 +197,7 @@ Play Console — в `Publishing/README.md`.
 
 `Editor/BuildIOS.cs` экспортирует проект Xcode, `ios.yml` делает это на GitHub и
 проверяет, что проект компилируется. Запуск только руками, Actions ▸ *ios xcode
-project*. Настройки ставит `ReleaseSetup.ApplyIos()`: только iPhone, портрет, тот же
+project*. Настройки ставит `ReleaseSetup.ApplyIos()`: iPhone и iPad, портрет, тот же
 идентификатор, что в Google Play. Подпись и TestFlight делаются в Xcode.
 
 Сбор данных движком выключен: `submitAnalytics` в `ProjectSettings.asset` и

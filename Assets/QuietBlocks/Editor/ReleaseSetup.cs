@@ -71,8 +71,8 @@ namespace QuietBlocks.EditorTools
 
             PlayerSettings.SetApplicationIdentifier(ios, ApplicationId);
             PlayerSettings.productName = ProductName;
-            // iPad требует своих скриншотов и отдельной проверки, игра под него не рисовалась
-            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+            // На iPad сборка только под iPhone открывается узким окном в режиме совместимости
+            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
             PlayerSettings.iOS.appleDeveloperTeamID = AppleTeamId;
             PlayerSettings.iOS.appleEnableAutomaticSigning = false;
             PlayerSettings.SetManagedStrippingLevel(ios, ManagedStrippingLevel.Low);
@@ -97,9 +97,9 @@ namespace QuietBlocks.EditorTools
             {
                 problems.Add($"ярлык приложения {PlayerSettings.productName}, нужен {ProductName}");
             }
-            if (PlayerSettings.iOS.targetDevice != iOSTargetDevice.iPhoneOnly)
+            if (PlayerSettings.iOS.targetDevice != iOSTargetDevice.iPhoneAndiPad)
             {
-                problems.Add($"целевое устройство {PlayerSettings.iOS.targetDevice}, нужен только iPhone");
+                problems.Add($"целевое устройство {PlayerSettings.iOS.targetDevice}, нужны iPhone и iPad");
             }
             if (PlayerSettings.iOS.appleDeveloperTeamID != AppleTeamId)
             {

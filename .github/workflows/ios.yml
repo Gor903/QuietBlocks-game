@@ -207,7 +207,7 @@ jobs:
           [ "$(pb CFBundleIdentifier)" = "$IOS_BUNDLE_ID" ] || { echo "::error::wrong CFBundleIdentifier"; exit 1; }
           [ "$(pb CFBundleVersion)" = "${{ github.run_number }}" ] || { echo "::error::CFBundleVersion is not the run number"; exit 1; }
           [ "$(pb ITSAppUsesNonExemptEncryption)" = "false" ] || { echo "::error::ITSAppUsesNonExemptEncryption is not false"; exit 1; }
-          [ "$(pb UIDeviceFamily | tr -d ' \n')" = "Array{1}" ] || { echo "::error::UIDeviceFamily is not iPhone only"; exit 1; }
+          [ "$(pb UIDeviceFamily | tr -d ' \n')" = "Array{12}" ] || { echo "::error::UIDeviceFamily is not iPhone and iPad"; exit 1; }
           echo "ipa ok: $IOS_BUNDLE_ID build ${{ github.run_number }}, profile $embedded"
 
       - uses: actions/upload-artifact@v7
